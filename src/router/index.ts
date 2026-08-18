@@ -1,11 +1,11 @@
-import { Home, Library, Presentation } from '@lucide/vue'
+import { FolderKanban, Home, Library, Presentation } from '@lucide/vue'
 import type { Component } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 
 declare module 'vue-router' {
   interface RouteMeta {
-    name: string
-    icon: Component
+    name?: string
+    icon?: Component
   }
 }
 
@@ -20,6 +20,15 @@ const router = createRouter({
         icon: Home
       },
       component: () => import('../features/home/pages/HomePage.vue'),
+    },
+    {
+        path: '/collections',
+        name: 'collections',
+        component: () => import('../features/collections/pages/CollectionsPage.vue'),
+        meta: {
+            name: 'Collections',
+            icon: FolderKanban
+        }
     },
     {
       path: '/boards',
