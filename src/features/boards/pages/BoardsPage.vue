@@ -1,0 +1,1 @@
+<template>Boards Page</template>
